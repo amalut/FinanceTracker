@@ -107,15 +107,9 @@ namespace FinanceTracker.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("Id");
 
                     b.HasIndex("ApplicationUserId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("Categories");
                 });
@@ -130,9 +124,6 @@ namespace FinanceTracker.Migrations
 
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("ApplicationUserId")
-                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
@@ -152,8 +143,6 @@ namespace FinanceTracker.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ApplicationUserId");
 
                     b.HasIndex("CategoryId");
 
@@ -300,22 +289,10 @@ namespace FinanceTracker.Migrations
                     b.HasOne("FinanceTracker.Models.ApplicationUser", null)
                         .WithMany("Categories")
                         .HasForeignKey("ApplicationUserId");
-
-                    b.HasOne("FinanceTracker.Models.ApplicationUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("FinanceTracker.Models.Transaction", b =>
                 {
-                    b.HasOne("FinanceTracker.Models.ApplicationUser", null)
-                        .WithMany("Transactions")
-                        .HasForeignKey("ApplicationUserId");
-
                     b.HasOne("FinanceTracker.Models.Category", "Category")
                         .WithMany("Transactions")
                         .HasForeignKey("CategoryId")
@@ -323,7 +300,7 @@ namespace FinanceTracker.Migrations
                         .IsRequired();
 
                     b.HasOne("FinanceTracker.Models.ApplicationUser", "User")
-                        .WithMany()
+                        .WithMany("Transactions")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
